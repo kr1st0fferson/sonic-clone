@@ -10,26 +10,38 @@ function love.load()
     sonic.y = winHeight/2
 
     timer = 0
+
+    direction = ''
 end
+
+-- i miss the sun
 
 function love.update(dt)
     if love.keyboard.isDown("right") then
+        direction = 'right'
+
         timer = timer + dt
         if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
             timer = 0
-            speed = speed + 0.15
+            if speed ~= 3 then
+                speed = speed + 0.15
+            end
         end
 
         sonic.x = (sonic.x + speed)
     end
 
     if love.keyboard.isDown("left") then
+        direction = 'right'
+        
         sonic.x = (sonic.x - speed)
 
         timer = timer + dt
         if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
             timer = 0
-            speed = speed + 0.15
+            if speed ~= 3 then
+                speed = speed + 0.15
+            end
         end
     end
 end
