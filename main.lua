@@ -14,12 +14,22 @@ end
 
 function love.update(dt)
     if love.keyboard.isDown("right") then
+        timer = timer + dt
+        if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
+            timer = 0
+            speed = speed + 0.15
+        end
+
         sonic.x = (sonic.x + speed)
+    end
+
+    if love.keyboard.isDown("left") then
+        sonic.x = (sonic.x - speed)
 
         timer = timer + dt
-        if timer >= 1 then
+        if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
             timer = 0
-            speed = speed + 2
+            speed = speed + 0.15
         end
     end
 end
