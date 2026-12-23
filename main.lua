@@ -2,17 +2,25 @@ function love.load()
     winWidth = 500
     winHeight = 500
 
-    speed = 2
+    speed = 1
 
     sonic = {}
     sonic.size = 20
-    sonic.x = winWidth/2
+    sonic.x = 0
     sonic.y = winHeight/2
+
+    timer = 0
 end
 
 function love.update(dt)
     if love.keyboard.isDown("right") then
         sonic.x = (sonic.x + speed)
+
+        timer = timer + dt
+        if timer >= 1 then
+            timer = 0
+            speed = speed + 2
+        end
     end
 end
 
