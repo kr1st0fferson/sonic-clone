@@ -30,9 +30,10 @@ function love.update(dt)
         if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
             speed = speed + dt
         end
-    end
 
-    print(speed)
+        prevDirection = direction
+        direction = 'right'         -- sets direction to 'right'
+    end
 
     -- resets
     if love.keyboard.isDown("space") then
