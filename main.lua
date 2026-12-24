@@ -1,8 +1,10 @@
+if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
+    require("lldebugger").start()
+end
+
 function love.load()
     winWidth = 500
     winHeight = 500
-
-    speed = 1
 
     sonic = {}
     sonic.size = 20
@@ -14,12 +16,23 @@ function love.load()
     direction = ''
     prevDirection = ''
 
-    maxSpeed = 8    -- placeholder value lol
+    speed = 1
+    maxSpeed = 5    -- placeholder value lol
 end
 
 -- i miss the sun
+-- and i wanna draw :(
 
 function love.update(dt)
+
+    if love.keyboard.isDown("right") then
+        sonic.x = sonic.x + speed
+        if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
+            speed = speed + dt
+        end
+    end
+
+    print(speed)
 
     -- resets
     if love.keyboard.isDown("space") then
