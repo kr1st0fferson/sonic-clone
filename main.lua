@@ -13,7 +13,7 @@ function love.load()
 
     timer = 0
 
-    direction = ''
+    newDirection = ''
     prevDirection = ''
 
     speed = 1
@@ -25,14 +25,43 @@ end
 
 function love.update(dt)
 
+    function changeSpeed(direction)
+        if direction == "right"
+        or direction == "left" then
+            timer = timer + dt
+            if timer >= 0.15 then   -- decreases speed every 0.15s 
+                timer = 0
+
+                if speed >= 2 then  -- decreases speed until speed = 2 (i hope)
+                    speed = speed - 1
+                end
+            end
+        end
+    end
+
+    function changeDirection(string)
+        prevDirection = newDirection
+        newDirection = string
+    end
+
     if love.keyboard.isDown("right") then
         sonic.x = sonic.x + speed
+
         if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
             speed = speed + dt
         end
 
-        prevDirection = direction
-        direction = 'right'         -- sets direction to 'right'
+        changeDirection('right')
+    end
+
+    if love.keyboard.isDown('left') then
+        sonic.x = sonic.x - speed
+
+        if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
+            speed = speed + dt
+        end
+
+        changeDirection('left')
     end
 
     -- resets
