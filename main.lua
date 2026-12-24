@@ -12,6 +12,7 @@ function love.load()
     timer = 0
 
     direction = ''
+    prevDirection = ''
 
     maxSpeed = 8    -- placeholder value lol
 end
@@ -19,10 +20,8 @@ end
 -- i miss the sun
 
 function love.update(dt)
-    -- to move right
-    if love.keyboard.isDown("right") then
-        direction = 'right'
 
+    function increaseSpeed()
         timer = timer + dt
         if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
             timer = 0
@@ -30,22 +29,30 @@ function love.update(dt)
                 speed = speed + 0.25
             end
         end
+    end
+
+    -- to move right
+    if love.keyboard.isDown("right") then
+        prevDirection = direction
+        direction = 'right'
+
         -- increases sonic's speed
         sonic.x = (sonic.x + speed)
+        increaseSpeed()
     end
 
     if love.keyboard.isDown("left") then
-        direction = 'right'
+        prevDirection = direction
+        direction = 'left'
 
-        sonic.x = (sonic.x - speed)
-
-        timer = timer + dt
-        if timer >= 0.15 then      -- speed will increase every 0.15 second(s)
-            timer = 0
-            if speed ~= 3 then
-                speed = speed + 0.15
+        if prevDirection == 'right' then
+            while speed ~= 0 do
+                speed = speed - dt
             end
         end
+
+        sonic.x = (sonic.x - speed)
+        increaseSpeed()
     end
 
     -- resets
