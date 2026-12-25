@@ -63,17 +63,29 @@ function love.update(dt)
         -- update direction
         prevDirection = newDirection
         newDirection = 'left'
-
-        --[[ if prevDirection == 'right'
-        and isMax == 'true' then
-            speed = 0
-            isMax = false
-        end ]]
     end
 
     -- speed is back to 1 when sonic stops running
     if not (love.keyboard.isDown('left') or love.keyboard.isDown('right')) then
-        speed = 1
+        if speed >= 1 then
+            speed = speed - 1
+        end
+
+        -- sonic keeps moving even when you let go of the button cuz of intertia
+        -- wip because sonic keeps on moving infinitely, gotta figure out how to make him come to a stop
+        if newDirection == 'right' then
+            sonic.x = sonic.x + speed
+        end
+
+        if newDirection == 'left' then
+            sonic.x = sonic.x - speed
+        end
+    end
+
+    -- if sonic changes direction AND has reached max speed
+    if prevDirection ~= newDirection
+    and isMax == true then
+        speed = 2   -- sonic skids
     end
 
 
