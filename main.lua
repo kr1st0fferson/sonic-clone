@@ -18,6 +18,9 @@ function love.load()
 
     speed = 1
     maxSpeed = 5    -- placeholder value lol
+
+    isMax = false
+    DidSonicChangeDirection = false
 end
 
 -- i miss the sun
@@ -25,44 +28,54 @@ end
 
 function love.update(dt)
 
-    function changeSpeed(direction)
-        if direction == "right"
-        or direction == "left" then
-            timer = timer + dt
-            if timer >= 0.15 then   -- decreases speed every 0.15s 
-                timer = 0
-
-                if speed >= 2 then  -- decreases speed until speed = 2 (i hope)
-                    speed = speed - 1
-                end
-            end
-        end
-    end
-
-    function changeDirection(string)
-        prevDirection = newDirection
-        newDirection = string
-    end
-
     if love.keyboard.isDown("right") then
         sonic.x = sonic.x + speed
 
         if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
             speed = speed + dt
+            isMax = false   -- sonic hasnt reached his max speed
+        else
+            isMax = true
         end
 
-        changeDirection('right')
+        -- update direction
+        prevDirection = newDirection
+        newDirection = 'right'
+
+        --[[ if prevDirection == 'left'
+        and isMax == 'true' then
+            speed = 0
+            isMax = false
+        end ]]
     end
 
     if love.keyboard.isDown('left') then
         sonic.x = sonic.x - speed
 
-        if speed <= maxSpeed then   -- if speed doesnt reach max speed, keep incrementing
+        -- copy pasted lol
+        if speed <= maxSpeed then
             speed = speed + dt
+            isMax = false
+        else
+            isMax = true
         end
 
-        changeDirection('left')
+        -- update direction
+        prevDirection = newDirection
+        newDirection = 'left'
+
+        --[[ if prevDirection == 'right'
+        and isMax == 'true' then
+            speed = 0
+            isMax = false
+        end ]]
     end
+
+    -- speed is back to 1 when sonic stops running
+    if not (love.keyboard.isDown('left') or love.keyboard.isDown('right')) then
+        speed = 1
+    end
+
 
     -- resets
     if love.keyboard.isDown("space") then
