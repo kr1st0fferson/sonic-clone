@@ -40,6 +40,10 @@ function love.update(dt)
         sonic.x = 10
     end
 
+    if love.keyboard.isDown('left') then
+        sonic.x = sonic.x - speed
+    end
+
     print('speed = ' .. speed)
 
     -- if sonic goes off screen
