@@ -8,7 +8,7 @@ function love.load()
 
     sonic = {}
     sonic.size = 20
-    sonic.x = 0
+    sonic.x = 20
     sonic.y = winHeight/2
 
     timer = 0
@@ -16,13 +16,14 @@ function love.load()
     newDirection = ''
     prevDirection = ''
 
-    speed = 1
+    speed = 2
     maxSpeed = 5    -- placeholder value lol
 
     isMax = false
     DidSonicChangeDirection = false
 
-    ground = {1,1,1,1,1,1,1}
+    ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
+    
 end
 
 -- i miss the sun
@@ -88,9 +89,7 @@ function love.update(dt)
         for i=1, 100 do
             sonic.y = sonic.y - 9 * dt
         end
-    
     end
-    
 
     -- if sonic changes direction AND has reached max speed
     if prevDirection ~= newDirection
@@ -108,7 +107,7 @@ function love.draw()
     love.graphics.setColor(1,1,1)
     for i, tile in ipairs(ground) do
         if tile == 1 then
-            love.graphics.rectangle("line", 10*20, 300, 20, 20)
+            love.graphics.rectangle("line", i*20, 300, 20, 20)
         end
     end
     
