@@ -31,12 +31,13 @@ function love.update(dt)
         end
     end
 
-    if sonic.y_velocity ~= 0 then
-        sonic.y = sonic.y + sonic.y_velocity * dt
-        sonic.y_velocity = sonic.y_velocity - sonic.gravity * dt
+    if sonic.y_velocity ~= 0 then   -- checks if sonic has jumped
+        sonic.y = sonic.y + sonic.y_velocity * dt   -- makes sonic ascend
+        sonic.y_velocity = sonic.y_velocity - sonic.gravity * dt    -- applies gravity to sonic
     end
 
-    if sonic.y > sonic.ground then
+    -- makes sure sonic lands on the ground
+    if sonic.y > sonic.ground then  -- checks if sonic has jumped
         sonic.y_velocity = 0
         sonic.y = sonic.ground
     end
