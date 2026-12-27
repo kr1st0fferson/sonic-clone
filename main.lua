@@ -120,10 +120,6 @@ function love.update(dt)
     if love.keyboard.isDown("space") then
         love.load()
     end
-
-    if checkCollision(sonic, ball) then
-        score = score + 1
-    end
 end
 
 function love.draw()
