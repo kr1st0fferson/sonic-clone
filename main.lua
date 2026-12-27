@@ -8,7 +8,7 @@ function love.load()
 
     sonic = {}
     sonic.size = 20
-    sonic.x = 100
+    sonic.x = 700
     sonic.y = 430
     sonic.ground = sonic.y  -- makes sonic land on the platform
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
@@ -21,6 +21,8 @@ function love.load()
     maxSpeed = 500
 
     timer = 0
+
+    direction = ''
 end
 
 -- i miss the sun
@@ -29,13 +31,29 @@ end
 function love.update(dt)
 
     if love.keyboard.isDown('right') then
+        direction = 'right'
         sonic.x = sonic.x + speed * dt
+
         if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
         end
-    elseif speed >= 0 then  -- sonic slows down until speed is 0
-        speed = speed - 1
+
+    elseif love.keyboard.isDown('left') then
+        direction = 'left'
+        sonic.x = sonic.x - speed * dt
+
+        if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
+            speed = speed + 3
+        end
+
+    elseif speed >= 0 and direction == 'right' then  -- sonic slows down until speed is 0
+        speed = speed - 2
         sonic.x = sonic.x + speed * dt
+
+    elseif speed >= 0 and direction == 'left' then
+        speed = speed - 2
+        sonic.x = sonic.x - speed * dt
+
     elseif speed == 0 then  -- if speed is zero, sonic stops.
         sonic.x = 10
     end
