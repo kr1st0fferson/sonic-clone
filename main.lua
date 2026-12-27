@@ -33,7 +33,7 @@ function love.update(dt)
         if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
         end
-    elseif speed ~= 0 then
+    elseif speed >= 0 then
         speed = speed - 3
         sonic.x = sonic.x + speed * dt
     elseif speed == 0 then
