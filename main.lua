@@ -7,6 +7,8 @@ function love.load()
     winHeight = 500
 
     sonic = {}
+    sonic.width = 10
+    sonic.height = 10
     sonic.size = 20
     sonic.x = 700
     sonic.y = 430
@@ -24,6 +26,14 @@ function love.load()
     prevDirection = ''  -- sonics previous direction
 
     reachedMax = false  -- boolean variable that represents whether sonic has reached his max speed
+
+    rings = {}
+    rings.x = 100
+    rings.y = 430
+    rings.width = 15
+    rings.height = 15
+
+    score = 0
 end
 
 -- i miss the sun
@@ -43,7 +53,9 @@ function love.update(dt)
             reachedMax = true
         end
 
-    elseif speed >= 0 and direction == 'right' then  -- sonic slows down until speed is 0
+    elseif speed >= 0
+    and reachedMax == true
+    and direction == 'right' then  -- sonic slows down until speed is 0
         speed = speed - 2
         sonic.x = sonic.x + speed * dt
 
@@ -62,7 +74,9 @@ function love.update(dt)
         else
             reachedMax = true
         end
-    elseif speed >= 0 and direction == 'left' then
+    elseif speed >= 0
+    and direction == 'left'
+    and reachedMax == true then
         speed = speed - 2
         sonic.x = sonic.x - speed * dt
 
@@ -73,7 +87,7 @@ function love.update(dt)
     -- if sonic changes direction AND has reached max speed
     if not (prevDirection == direction)
     and reachedMax == true then
-        speed = 5   -- sonic skids
+        speed = 5   -- sonic skids (eh kinda)
     end
 
     -- if sonic goes off screen
@@ -106,6 +120,10 @@ function love.update(dt)
     if love.keyboard.isDown("space") then
         love.load()
     end
+
+    if checkCollision(sonic, ball) then
+        score = score + 1
+    end
 end
 
 function love.draw()
@@ -120,4 +138,11 @@ function love.draw()
     -- drawing sonic
     love.graphics.setColor(0,0,1)
     love.graphics.rectangle("fill", sonic.x, sonic.y, sonic.size, sonic.size)
+
+    -- drawing rings
+    love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
+    love.graphics.rectangle("fill", rings.x, rings.y, rings.width, rings.height)
+
+    love.graphics.setColor(1,1,1)
+    love.graphics.printf(score, 10, 10, 'left')
 end
