@@ -38,31 +38,28 @@ function love.update(dt)
             speed = speed + 3
         end
 
-    elseif love.keyboard.isDown('left') then
-        direction = 'left'
-        sonic.x = sonic.x - speed * dt
-
-        if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
-            speed = speed + 3
-        end
-
     elseif speed >= 0 and direction == 'right' then  -- sonic slows down until speed is 0
         speed = speed - 2
         sonic.x = sonic.x + speed * dt
 
-    elseif speed >= 0 and direction == 'left' then
-        speed = speed - 2
-        sonic.x = sonic.x - speed * dt
-
-    elseif speed == 0 then  -- if speed is zero, sonic stops.
+    elseif speed == 0 and direction == 'right' then  -- if speed is zero, sonic stops.
         sonic.x = 10
     end
 
     if love.keyboard.isDown('left') then
-        sonic.x = sonic.x - speed
-    end
+        direction = 'left'
+        sonic.x = sonic.x - speed * dt
 
-    print('speed = ' .. speed)
+        if speed <= maxSpeed then
+            speed = speed + 3
+        end
+    elseif speed >= 0 and direction == 'left' then
+        speed = speed - 2
+        sonic.x = sonic.x - speed * dt
+
+    elseif speed == 0 and direction == 'left' then
+        sonic.x = 10
+    end
 
     -- if sonic goes off screen
     if sonic.x+sonic.size > winWidth then
