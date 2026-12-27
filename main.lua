@@ -2,6 +2,8 @@ if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
     require("lldebugger").start()
 end
 
+local anim8 = require 'anim8'
+
 function love.load()
     winWidth = 800
     winHeight = 500
@@ -16,6 +18,11 @@ function love.load()
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
     sonic.jumpHeight = -320 -- height sonic can reach
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
+
+    sonic.spriteSheet = love.graphics.newImage('assets/sonicsheet.png')
+    eh = anim8.newGrid(32, 32, sonic.spriteSheet: getWidth(), sonic.spriteSheet: getHeight())
+
+    Standing = eh(1,1)
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
@@ -40,6 +47,7 @@ end
 -- and i wanna draw :(
 
 function love.update(dt)
+    Standing: update(dt)
 
     -- sonic moves right
     if love.keyboard.isDown('right') then
@@ -123,6 +131,8 @@ function love.update(dt)
 end
 
 function love.draw()
+    Standing: draw(sonic.spriteSheet, sonic.x, sonic.y, nil, 2)
+
     -- drawing the ground
     love.graphics.setColor(1,1,1)
     for i, tile in ipairs(ground) do
@@ -132,13 +142,9 @@ function love.draw()
     end
 
     -- drawing sonic
-    love.graphics.setColor(0,0,1)
-    love.graphics.rectangle("fill", sonic.x, sonic.y, sonic.size, sonic.size)
+    
 
     -- drawing rings
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
     love.graphics.rectangle("fill", rings.x, rings.y, rings.width, rings.height)
-
-    love.graphics.setColor(1,1,1)
-    love.graphics.printf(score, 10, 10, 'left')
 end
