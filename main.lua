@@ -19,11 +19,6 @@ function love.load()
     sonic.jumpHeight = -320 -- height sonic can reach
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
 
-    sonic.spriteSheet = love.graphics.newImage('assets/sonicsheet.png')
-    eh = anim8.newGrid(32, 32, sonic.spriteSheet: getWidth(), sonic.spriteSheet: getHeight())
-
-    Standing = eh(1,1)
-
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
     speed = 5
@@ -131,8 +126,6 @@ function love.update(dt)
 end
 
 function love.draw()
-    Standing: draw(sonic.spriteSheet, sonic.x, sonic.y, nil, 2)
-
     -- drawing the ground
     love.graphics.setColor(1,1,1)
     for i, tile in ipairs(ground) do
