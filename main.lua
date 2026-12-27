@@ -3,12 +3,12 @@ if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
 end
 
 function love.load()
-    winWidth = 500
+    winWidth = 800
     winHeight = 500
 
     sonic = {}
     sonic.size = 20
-    sonic.x = 20
+    sonic.x = 100
     sonic.y = 430
     sonic.ground = sonic.y  -- makes sonic land on the platform
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
@@ -16,13 +16,31 @@ function love.load()
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
-    
+
+    speed = 5
+    maxSpeed = 500
+
+    timer = 0
 end
 
 -- i miss the sun
 -- and i wanna draw :(
 
 function love.update(dt)
+
+    if love.keyboard.isDown('right') then
+        sonic.x = sonic.x + speed * dt
+        if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
+            speed = speed + 3
+        end
+    end
+
+    -- if sonic goes off screen
+    if sonic.x+sonic.size > winWidth then
+        sonic.x = winWidth - sonic.size
+    elseif sonic.x < 0 then
+        sonic.x = 0
+    end
 
     -- sonic jumps up
     if love.keyboard.isDown('up') then
@@ -31,6 +49,7 @@ function love.update(dt)
         end
     end
 
+    -- the physics of sonics jump
     if sonic.y_velocity ~= 0 then   -- checks if sonic has jumped
         sonic.y = sonic.y + sonic.y_velocity * dt   -- makes sonic ascend
         sonic.y_velocity = sonic.y_velocity - sonic.gravity * dt    -- applies gravity to sonic
@@ -53,7 +72,7 @@ function love.draw()
     love.graphics.setColor(1,1,1)
     for i, tile in ipairs(ground) do
         if tile == 1 then
-            love.graphics.rectangle("line", i*20, 450, 20, 20)
+            love.graphics.rectangle("line", (i-1)*20, 450, 20, 20)
         end
     end
 
