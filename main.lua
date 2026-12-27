@@ -21,6 +21,8 @@ function love.load()
 
     isMax = false
     DidSonicChangeDirection = false
+
+    ground = {1,1,1,1,1,1,1}
 end
 
 -- i miss the sun
@@ -82,18 +84,13 @@ function love.update(dt)
         end
     end
 
-    timer = timer + dt
-    if timer <= 0.15 then
-        timer = 0
-
-        function love.keypressed(key)
-            if key == 'up' then
-                for i= 1, 10 do
-                    sonic.y = sonic.y - i
-                end
-            end
-         end
+    if love.keyboard.isDown('up') then
+        for i=1, 100 do
+            sonic.y = sonic.y - 9 * dt
+        end
+    
     end
+    
 
     -- if sonic changes direction AND has reached max speed
     if prevDirection ~= newDirection
@@ -108,6 +105,13 @@ function love.update(dt)
 end
 
 function love.draw()
+    love.graphics.setColor(1,1,1)
+    for i, tile in ipairs(ground) do
+        if tile == 1 then
+            love.graphics.rectangle("line", 10*20, 300, 20, 20)
+        end
+    end
+    
     love.graphics.setColor(0,0,1)
     love.graphics.rectangle("fill", sonic.x, sonic.y, sonic.size, sonic.size)
 end
