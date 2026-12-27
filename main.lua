@@ -33,7 +33,14 @@ function love.update(dt)
         if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
         end
+    elseif speed ~= 0 then
+        speed = speed - 3
+        sonic.x = sonic.x + speed * dt
+    elseif speed == 0 then
+        sonic.x = 10
     end
+
+    print('speed = ' .. speed)
 
     -- if sonic goes off screen
     if sonic.x+sonic.size > winWidth then
