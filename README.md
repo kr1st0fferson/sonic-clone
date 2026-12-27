@@ -22,7 +22,7 @@ i tried to mimic theeee movement from the games as close as possible lol. its SO
 - use the arrow keys lol
 
 ## How to install my game
-- Download and extract the zip file from
+- Download and extract the zip file from https://kr1st0fferson.itch.io/ilovesonic
 - Double click the application to run the game.
 
 ### If your MacOS doesnt open the application:
