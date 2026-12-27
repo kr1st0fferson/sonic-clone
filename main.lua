@@ -71,7 +71,7 @@ function love.update(dt)
             speed = speed - 1
         end
 
-        -- sonic keeps moving even when you let go of the button cuz of intertia
+        -- sonic keeps moving even when you let go of the button cuz of inertia
         -- wip because sonic keeps on moving infinitely, gotta figure out how to make him come to a stop
         if newDirection == 'right' then
             sonic.x = sonic.x + speed
@@ -82,12 +82,24 @@ function love.update(dt)
         end
     end
 
+    timer = timer + dt
+    if timer <= 0.15 then
+        timer = 0
+
+        function love.keypressed(key)
+            if key == 'up' then
+                for i= 1, 10 do
+                    sonic.y = sonic.y - i
+                end
+            end
+         end
+    end
+
     -- if sonic changes direction AND has reached max speed
     if prevDirection ~= newDirection
     and isMax == true then
         speed = 2   -- sonic skids
     end
-
 
     -- resets
     if love.keyboard.isDown("space") then
