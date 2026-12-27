@@ -12,17 +12,18 @@ function love.load()
     sonic.y = 430
     sonic.ground = sonic.y  -- makes sonic land on the platform
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
-    sonic.jumpHeight = -300 -- height sonic can reach
+    sonic.jumpHeight = -320 -- height sonic can reach
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
     speed = 5
-    maxSpeed = 500
+    maxSpeed = 500  -- max speed that sonic can reach
 
-    timer = 0
+    direction = '' -- direction sonic faces
+    prevDirection = ''  -- sonics previous direction
 
-    direction = ''
+    reachedMax = false  -- boolean variable that represents whether sonic has reached his max speed
 end
 
 -- i miss the sun
@@ -30,12 +31,16 @@ end
 
 function love.update(dt)
 
+    -- sonic moves right
     if love.keyboard.isDown('right') then
+        prevDirection = direction
         direction = 'right'
         sonic.x = sonic.x + speed * dt
 
         if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
+        else
+            reachedMax = true
         end
 
     elseif speed >= 0 and direction == 'right' then  -- sonic slows down until speed is 0
@@ -46,12 +51,16 @@ function love.update(dt)
         sonic.x = 10
     end
 
+    -- sonic moves left
     if love.keyboard.isDown('left') then
+        prevDirection = direction
         direction = 'left'
         sonic.x = sonic.x - speed * dt
 
         if speed <= maxSpeed then
             speed = speed + 3
+        else
+            reachedMax = true
         end
     elseif speed >= 0 and direction == 'left' then
         speed = speed - 2
@@ -59,6 +68,12 @@ function love.update(dt)
 
     elseif speed == 0 and direction == 'left' then
         sonic.x = 10
+    end
+
+    -- if sonic changes direction AND has reached max speed
+    if not (prevDirection == direction)
+    and reachedMax == true then
+        speed = 5   -- sonic skids
     end
 
     -- if sonic goes off screen
