@@ -13,7 +13,7 @@ function love.load()
     sonic.width = 10
     sonic.height = 10
     sonic.size = 20
-    sonic.x = 700
+    sonic.x = 10
     sonic.y = 390
     sonic.ground = sonic.y  -- makes sonic land on the platform
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
@@ -23,8 +23,10 @@ function love.load()
     sonic.spritesheet = love.graphics.newImage('assets/sonicsheet.png')
     g = anim8.newGrid(32, 32, sonic.spritesheet: getWidth(), sonic.spritesheet: getHeight(), 0, 0, 1)
     StandingFrames = g(1, 1)
+    RunningFrames = g('2-4', 1)
 
     StandingAnimation = anim8.newAnimation(StandingFrames, 0.1)
+    RunningAnimation = anim8.newAnimation(RunningFrames, 0.1)
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
@@ -43,6 +45,8 @@ function love.load()
     rings.height = 15
 
     score = 0
+
+    isMoving = false    -- boolean variable that represents whether sonic is moving or not
 end
 
 -- i miss the sun
@@ -56,6 +60,7 @@ function love.update(dt)
         prevDirection = direction
         direction = 'right'
         sonic.x = sonic.x + speed * dt
+        isMoving = true
 
         if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
@@ -65,12 +70,18 @@ function love.update(dt)
 
     elseif speed >= 0
     and reachedMax == true
-    and direction == 'right' then  -- sonic slows down until speed is 0
-        speed = speed - 2
+    and direction == 'right' then
+        speed = speed - 2   -- sonic slows down until speed is 0
         sonic.x = sonic.x + speed * dt
+        isMoving = true
 
     elseif speed == 0 and direction == 'right' then  -- if speed is zero, sonic stops.
         sonic.x = 10
+        isMoving = false
+    end
+
+    if isMoving then
+        RunningAnimation: update(dt)
     end
 
     -- sonic moves left
@@ -141,8 +152,10 @@ function love.draw()
         end
     end
 
-    -- drawing sonic
+    -- drawing sonics standing pose
     StandingAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+
+    RunningAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
 
     -- drawing rings
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
