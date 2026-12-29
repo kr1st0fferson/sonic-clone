@@ -22,18 +22,20 @@ function love.load()
 
     sonic.spritesheet = love.graphics.newImage('assets/sonicsheet.png')
     g = anim8.newGrid(32, 32, sonic.spritesheet: getWidth(), sonic.spritesheet: getHeight(), 0, 0, 1)
-    StandingFrames = g(1, 1)
+    IdleFrames = g(1, 1)
     RunningFrames = g('2-4', 1)
+    IdleFramesH = g(1,2)
 
-    StandingAnimation = anim8.newAnimation(StandingFrames, 0.1)
+    IdleAnimation = anim8.newAnimation(IdleFrames, 0.1)
     RunningAnimation = anim8.newAnimation(RunningFrames, 0.1)
+    IdleAnimationH = anim8.newAnimation(IdleFramesH, 0.1)
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
-    speed = 5
+    speed = 100
     maxSpeed = 500  -- max speed that sonic can reach
 
-    direction = '' -- direction sonic faces
+    direction = 'right' -- direction sonic faces
     prevDirection = ''  -- sonics previous direction
 
     reachedMax = false  -- boolean variable that represents whether sonic has reached his max speed
@@ -53,7 +55,21 @@ end
 -- and i wanna draw :(
 
 function love.update(dt)
-    StandingAnimation: update(dt)
+    isMoving= false
+
+    -- if sonic is not moving, play it's idle animation
+    --[[ if isMoving == false then
+        if direction == 'right' then
+            IdleAnimation: update(dt)
+        end
+
+        if direction == 'left' then
+            IdleAnimationH: update(dt)
+        end
+    end ]]
+
+    IdleAnimation: update(dt)
+    IdleAnimationH: update(dt)
 
     -- sonic moves right
     if love.keyboard.isDown('right') then
@@ -68,20 +84,15 @@ function love.update(dt)
             reachedMax = true
         end
 
-    elseif speed >= 0
+    elseif speed >= 100
     and reachedMax == true
     and direction == 'right' then
         speed = speed - 2   -- sonic slows down until speed is 0
         sonic.x = sonic.x + speed * dt
         isMoving = true
 
-    elseif speed == 0 and direction == 'right' then  -- if speed is zero, sonic stops.
-        sonic.x = 10
-        isMoving = false
-    end
-
-    if isMoving then
-        RunningAnimation: update(dt)
+    elseif speed < maxSpeed and isMoving == false then
+        speed = 0
     end
 
     -- sonic moves left
@@ -89,20 +100,23 @@ function love.update(dt)
         prevDirection = direction
         direction = 'left'
         sonic.x = sonic.x - speed * dt
+        isMoving = true
 
         if speed <= maxSpeed then
             speed = speed + 3
         else
             reachedMax = true
         end
+
     elseif speed >= 0
     and direction == 'left'
     and reachedMax == true then
         speed = speed - 2
         sonic.x = sonic.x - speed * dt
+        isMoving = true
 
-    elseif speed == 0 and direction == 'left' then
-        sonic.x = 10
+    elseif speed < maxSpeed and isMoving == false then
+        speed = 0
     end
 
     -- if sonic changes direction AND has reached max speed
@@ -153,9 +167,13 @@ function love.draw()
     end
 
     -- drawing sonics standing pose
-    StandingAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    if direction == 'right' then
+        IdleAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
 
-    RunningAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    elseif direction == 'left' then
+        IdleAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    end
+
 
     -- drawing rings
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
