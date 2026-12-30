@@ -113,8 +113,10 @@ function love.update(dt)
         sonic.x = 0
     end
 
+    jumps = false
     -- sonic jumps up
     if love.keyboard.isDown('up') then
+        jumps = true
         if sonic.y_velocity == 0 then   -- checks if sonic is on the ground
             sonic.y_velocity = sonic.jumpHeight
         end
@@ -124,6 +126,7 @@ function love.update(dt)
     if sonic.y_velocity ~= 0 then   -- checks if sonic has jumped
         sonic.y = sonic.y + sonic.y_velocity * dt   -- makes sonic ascend
         sonic.y_velocity = sonic.y_velocity - sonic.gravity * dt    -- applies gravity to sonic
+        jumps = true
     end
 
     -- makes sure sonic lands on the ground
@@ -161,6 +164,17 @@ function love.draw()
 
     elseif isMoving == true and direction == 'left' then
         RunningAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    end
+
+    -- sonic turns into a ball when he jumps
+    if jumps == true then
+        -- the blue ball
+        love.graphics.setColor(0,0,1)
+        love.graphics.circle("fill", sonic.x+sonic.size, sonic.y+sonic.size, 20)
+
+        -- the white highlight on top of the blue
+        love.graphics.setColor(1,1,1)
+        love.graphics.circle("fill", sonic.x+sonic.size+5, sonic.y+30, 2)
     end
 
     -- drawing rings
