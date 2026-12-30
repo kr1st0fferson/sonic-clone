@@ -12,7 +12,7 @@ function love.load()
     sonic = {}
     sonic.width = 10
     sonic.height = 10
-    sonic.size = 20
+    sonic.size = 40
     sonic.x = 10
     sonic.y = 390
     sonic.ground = sonic.y  -- makes sonic land on the platform
@@ -25,20 +25,22 @@ function love.load()
     IdleFrames = g(1, 1)
     RunningFrames = g('2-4', 1)
     IdleFramesH = g(1,2)
+    RunningFramesH = g('2-4', 2)
 
     IdleAnimation = anim8.newAnimation(IdleFrames, 0.1)
     RunningAnimation = anim8.newAnimation(RunningFrames, 0.1)
     IdleAnimationH = anim8.newAnimation(IdleFramesH, 0.1)
+    RunningAnimationH = anim8.newAnimation(RunningFramesH, 0.1)
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
     speed = 100
-    maxSpeed = 500  -- max speed that sonic can reach
+    TopSpeed = 500  -- max speed that sonic can reach
 
     direction = 'right' -- direction sonic faces
     prevDirection = ''  -- sonics previous direction
 
-    reachedMax = false  -- boolean variable that represents whether sonic has reached his max speed
+    reachedTop = false  -- boolean variable that represents whether sonic has reached his max speed
 
     rings = {}
     rings.x = 100
@@ -55,21 +57,10 @@ end
 -- and i wanna draw :(
 
 function love.update(dt)
-    isMoving= false
+    isMoving = false
 
-    -- if sonic is not moving, play it's idle animation
-    --[[ if isMoving == false then
-        if direction == 'right' then
-            IdleAnimation: update(dt)
-        end
-
-        if direction == 'left' then
-            IdleAnimationH: update(dt)
-        end
-    end ]]
-
-    IdleAnimation: update(dt)
-    IdleAnimationH: update(dt)
+    RunningAnimation: update(dt)
+    RunningAnimationH: update(dt)
 
     -- sonic moves right
     if love.keyboard.isDown('right') then
@@ -78,21 +69,11 @@ function love.update(dt)
         sonic.x = sonic.x + speed * dt
         isMoving = true
 
-        if speed <= maxSpeed then   -- sonic slowly speeds up until he reaches his max speed
+        if speed <= TopSpeed and reachedTop == false then   -- sonic slowly speeds up until he reaches his max speed
             speed = speed + 3
         else
-            reachedMax = true
+            reachedTop = true
         end
-
-    elseif speed >= 100
-    and reachedMax == true
-    and direction == 'right' then
-        speed = speed - 2   -- sonic slows down until speed is 0
-        sonic.x = sonic.x + speed * dt
-        isMoving = true
-
-    elseif speed < maxSpeed and isMoving == false then
-        speed = 0
     end
 
     -- sonic moves left
@@ -102,27 +83,11 @@ function love.update(dt)
         sonic.x = sonic.x - speed * dt
         isMoving = true
 
-        if speed <= maxSpeed then
+        if speed <= TopSpeed and reachedTop == false then
             speed = speed + 3
         else
-            reachedMax = true
+            reachedTop = true
         end
-
-    elseif speed >= 0
-    and direction == 'left'
-    and reachedMax == true then
-        speed = speed - 2
-        sonic.x = sonic.x - speed * dt
-        isMoving = true
-
-    elseif speed < maxSpeed and isMoving == false then
-        speed = 0
-    end
-
-    -- if sonic changes direction AND has reached max speed
-    if not (prevDirection == direction)
-    and reachedMax == true then
-        speed = 5   -- sonic skids (eh kinda)
     end
 
     -- if sonic goes off screen
@@ -167,13 +132,20 @@ function love.draw()
     end
 
     -- drawing sonics standing pose
-    if direction == 'right' then
+    if direction == 'right' and isMoving == false then
         IdleAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
 
-    elseif direction == 'left' then
+    elseif direction == 'left' and isMoving == false then
         IdleAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
     end
 
+    if isMoving == true and direction == 'right' then
+        RunningAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    end
+
+    if isMoving == true and direction == 'left' then
+        RunningAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
+    end
 
     -- drawing rings
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
