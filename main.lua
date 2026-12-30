@@ -6,7 +6,7 @@ local anim8 = require 'anim8'
 love.graphics.setDefaultFilter('nearest')
 
 function love.load()
-    winWidth = 800
+    winWidth = 1000
     winHeight = 500
 
     sonic = {}
@@ -21,9 +21,10 @@ function love.load()
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
 
     currentSpeed = 50  -- speed at which sonic is currently running in
-    acceleration = 5  -- rate at which sonic speeds up
-    deacceleration = -5   -- rate at which sonic slows down
+    acceleration = 10  -- rate at which sonic speeds up
+    deacceleration = -25   -- rate at which sonic slows down
     TopSpeed = 500  -- speed sonic can accelerate to
+    reachedTop = false
 
     -- animation stuff below
     sonic.spritesheet = love.graphics.newImage('assets/sonicsheet.png')
@@ -39,7 +40,7 @@ function love.load()
     RunningAnimationH = anim8.newAnimation(RunningFramesH, 0.2)
     -- end of animation stuff lol 
 
-    ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
+    ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
 
     direction = 'right' -- direction sonic faces
     prevDirection = ''  -- sonics previous direction
@@ -61,6 +62,9 @@ end
 -- and i wanna draw :(
 
 function love.update(dt)
+    print('current speed= ' .. currentSpeed)
+    print('top speed= ' .. TopSpeed)
+
     isMoving = false
 
     RunningAnimation: update(dt)
@@ -74,8 +78,15 @@ function love.update(dt)
         isMoving = true
 
         if currentSpeed <= TopSpeed then
-            currentSpeed = currentSpeed + acceleration
+            currentSpeed = currentSpeed + acceleration  -- sonic speeds up till he reaches top speed
+        else
+            reachedTop = true
         end
+
+    elseif direction == 'right' and reachedTop == true and currentSpeed >= 100 then
+        currentSpeed = currentSpeed + deacceleration    -- sonic slows down to a stop
+        sonic.x = sonic.x + currentSpeed * dt
+        isMoving = true
     end
 
     -- sonic moves left
@@ -88,6 +99,11 @@ function love.update(dt)
         if currentSpeed <= TopSpeed then
             currentSpeed = currentSpeed + acceleration
         end
+
+    elseif direction == 'left' and reachedTop == true and currentSpeed >= 100 then
+        currentSpeed = currentSpeed + deacceleration    -- sonic slows down to a stop
+        sonic.x = sonic.x - currentSpeed * dt
+        isMoving = true
     end
 
     -- if sonic goes off screen
