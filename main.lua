@@ -20,6 +20,12 @@ function love.load()
     sonic.jumpHeight = -320 -- height sonic can reach
     sonic.gravity = -500    -- when sonic falls, he will descend at this rate
 
+    currentSpeed = 50  -- speed at which sonic is currently running in
+    acceleration = 5  -- rate at which sonic speeds up
+    deacceleration = -5   -- rate at which sonic slows down
+    TopSpeed = 500  -- speed sonic can accelerate to
+
+    -- animation stuff below
     sonic.spritesheet = love.graphics.newImage('assets/sonicsheet.png')
     g = anim8.newGrid(32, 32, sonic.spritesheet: getWidth(), sonic.spritesheet: getHeight(), 0, 0, 1)
     IdleFrames = g(1, 1)
@@ -28,14 +34,12 @@ function love.load()
     RunningFramesH = g('2-4', 2)
 
     IdleAnimation = anim8.newAnimation(IdleFrames, 0.1)
-    RunningAnimation = anim8.newAnimation(RunningFrames, 0.1)
+    RunningAnimation = anim8.newAnimation(RunningFrames, 0.2)
     IdleAnimationH = anim8.newAnimation(IdleFramesH, 0.1)
-    RunningAnimationH = anim8.newAnimation(RunningFramesH, 0.1)
+    RunningAnimationH = anim8.newAnimation(RunningFramesH, 0.2)
+    -- end of animation stuff lol 
 
     ground = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
-
-    speed = 100
-    TopSpeed = 500  -- max speed that sonic can reach
 
     direction = 'right' -- direction sonic faces
     prevDirection = ''  -- sonics previous direction
@@ -66,13 +70,11 @@ function love.update(dt)
     if love.keyboard.isDown('right') then
         prevDirection = direction
         direction = 'right'
-        sonic.x = sonic.x + speed * dt
+        sonic.x = sonic.x + currentSpeed * dt
         isMoving = true
 
-        if speed <= TopSpeed and reachedTop == false then   -- sonic slowly speeds up until he reaches his max speed
-            speed = speed + 3
-        else
-            reachedTop = true
+        if currentSpeed <= TopSpeed then
+            currentSpeed = currentSpeed + acceleration
         end
     end
 
@@ -80,13 +82,11 @@ function love.update(dt)
     if love.keyboard.isDown('left') then
         prevDirection = direction
         direction = 'left'
-        sonic.x = sonic.x - speed * dt
+        sonic.x = sonic.x - currentSpeed * dt
         isMoving = true
 
-        if speed <= TopSpeed and reachedTop == false then
-            speed = speed + 3
-        else
-            reachedTop = true
+        if currentSpeed <= TopSpeed then
+            currentSpeed = currentSpeed + acceleration
         end
     end
 
@@ -139,11 +139,11 @@ function love.draw()
         IdleAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
     end
 
+    -- drawing sonics running animation
     if isMoving == true and direction == 'right' then
         RunningAnimation: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
-    end
 
-    if isMoving == true and direction == 'left' then
+    elseif isMoving == true and direction == 'left' then
         RunningAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
     end
 
