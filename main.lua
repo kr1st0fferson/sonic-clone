@@ -2,6 +2,9 @@ if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
     require("lldebugger").start()
 end
 
+Object = require 'libraries.classic'
+require 'sonic'
+
 local anim8 = require 'anim8'
 love.graphics.setDefaultFilter('nearest')
 
@@ -9,16 +12,7 @@ function love.load()
     winWidth = 1000
     winHeight = 500
 
-    sonic = {}
-    sonic.width = 10
-    sonic.height = 10
-    sonic.size = 40
-    sonic.x = 10
-    sonic.y = 390
-    sonic.ground = sonic.y  -- makes sonic land on the platform
-    sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
-    sonic.jumpHeight = -380 -- height sonic can reach
-    sonic.gravity = -700    -- when sonic falls, he will descend at this rate
+    sonic = Sonic()
 
     currentSpeed = 50  -- speed at which sonic is currently running in
     acceleration = 10  -- rate at which sonic speeds up
