@@ -17,8 +17,8 @@ function love.load()
     sonic.y = 390
     sonic.ground = sonic.y  -- makes sonic land on the platform
     sonic.y_velocity = 0    -- whenever sonic hasnt jumped yet, the y-axis velocity will be 0
-    sonic.jumpHeight = -320 -- height sonic can reach
-    sonic.gravity = -500    -- when sonic falls, he will descend at this rate
+    sonic.jumpHeight = -380 -- height sonic can reach
+    sonic.gravity = -700    -- when sonic falls, he will descend at this rate
 
     currentSpeed = 50  -- speed at which sonic is currently running in
     acceleration = 10  -- rate at which sonic speeds up
@@ -62,10 +62,14 @@ end
 -- and i wanna draw :(
 
 function love.update(dt)
+    -- for debugging lol
     print('current speed= ' .. currentSpeed)
     print('top speed= ' .. TopSpeed)
+    print('score = ' .. score)
+    -- end
 
-    isMoving = false
+    isMoving = false    -- sonic has not yet started moving,
+    reachedTop = false  -- or reached top speed. 
 
     RunningAnimation: update(dt)
     RunningAnimationH: update(dt)
@@ -98,6 +102,8 @@ function love.update(dt)
 
         if currentSpeed <= TopSpeed then
             currentSpeed = currentSpeed + acceleration
+        else
+            reachedTop = true
         end
 
     elseif direction == 'left' and reachedTop == true and currentSpeed >= 100 then
@@ -133,6 +139,29 @@ function love.update(dt)
     if sonic.y > sonic.ground then  -- checks if sonic has jumped
         sonic.y_velocity = 0
         sonic.y = sonic.ground
+    end
+
+    -- function that checks if sonic has collided with an object 
+    -- called AABB collision detection
+    local function checkCollision(a, b)
+        local a_left = a.x
+        local a_right = a.x + a.width
+        local a_top = a.y
+        local a_bottom = a.y + a.height
+
+        local b_left = b.x
+        local b_right = b.x + b.width
+        local b_top = b.y
+        local b_bottom = b.y + b.height
+
+        return  a_right > b_left
+        and a_left < b_right
+        and a_bottom > b_top
+        and a_top < b_bottom
+    end
+
+    if checkCollision(rings, sonic) then
+        score = score + 1
     end
 
     -- resets
@@ -180,4 +209,8 @@ function love.draw()
     -- drawing rings
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
     love.graphics.rectangle("fill", rings.x, rings.y, rings.width, rings.height)
+
+    -- drawing score
+    love.graphics.setColor(1,1,1)
+    love.graphics.printf(tostring(score), 0, 0, winHeight, "center")
 end
