@@ -1,6 +1,7 @@
-Sonic = Object.extend(Object)
+-- lua turns the 'Objext:extend()' into Object.extend(Object)
+Sonic = Object:extend()
 
-function Sonic.new(self)
+function Sonic:new()    -- lua turns this into Sonic.new(self)
     self.width = 10
     self.height = 10
     self.size = 40
@@ -12,5 +13,5 @@ function Sonic.new(self)
     self.gravity = -700    -- when sonic falls, he will descend at this rate
 end
 
-function Sonic.update(dt)
+function Sonic:update(dt)
 end
