@@ -12,6 +12,3 @@ function Sonic:new()    -- lua turns this into Sonic.new(self)
     self.jumpHeight = -380 -- height sonic can reach
     self.gravity = -700    -- when sonic falls, he will descend at this rate
 end
-
-function Sonic:update(dt)
-end

@@ -15,10 +15,14 @@ function love.load()
     sonic = Sonic()
 
     currentSpeed = 50  -- speed at which sonic is currently running in
-    acceleration = 10  -- rate at which sonic speeds up
+    acceleration = 12  -- rate at which sonic speeds up
     deacceleration = -25   -- rate at which sonic slows down
     TopSpeed = 500  -- speed sonic can accelerate to
     reachedTop = false
+
+    -- spindash variables 
+    spinRev = 0
+    maxSpinRev = 8
 
     -- animation stuff below
     sonic.spritesheet = love.graphics.newImage('assets/sonicsheet.png')
@@ -60,7 +64,7 @@ function love.update(dt)
     print('current speed= ' .. currentSpeed)
     print('top speed= ' .. TopSpeed)
     print('score = ' .. score)
-    -- end
+    -- end of debugging
 
     isMoving = false    -- sonic has not yet started moving,
     reachedTop = false  -- or reached top speed. 
@@ -80,11 +84,6 @@ function love.update(dt)
         else
             reachedTop = true
         end
-
-    elseif direction == 'right' and reachedTop == true and currentSpeed >= 100 then
-        currentSpeed = currentSpeed + deacceleration    -- sonic slows down to a stop
-        sonic.x = sonic.x + currentSpeed * dt
-        isMoving = true
     end
 
     -- sonic moves left
@@ -99,12 +98,28 @@ function love.update(dt)
         else
             reachedTop = true
         end
-
-    elseif direction == 'left' and reachedTop == true and currentSpeed >= 100 then
-        currentSpeed = currentSpeed + deacceleration    -- sonic slows down to a stop
-        sonic.x = sonic.x - currentSpeed * dt
-        isMoving = true
     end
+
+    -- spindash
+    if love.keyboard.isDown('down') then
+        -- every time 'z' is pressed, spinRev increases by 2. max is 8.
+        function love.keypressed(key, isrepeat)
+            if key == 'z' then
+                if spinRev < maxSpinRev then
+                    spinRev = spinRev + 2
+                end
+            end
+        end
+
+        function love.keyreleased(key)
+            if key == 'down' then   -- once the 'down' key is released,
+                currentSpeed = 50 + (math.floor(spinRev))   -- sonic will go launching at this speed.
+                sonic.x = sonic.x + currentSpeed
+                spinRev = 0 -- spinRev goes back to being 0 once sonic successfully spindashes
+            end
+        end
+    end
+    -- end of spindash code
 
     -- if sonic goes off screen
     if sonic.x+sonic.size > winWidth then
@@ -204,7 +219,12 @@ function love.draw()
     love.graphics.setColor(love.math.colorFromBytes(255, 255, 41))
     love.graphics.rectangle("fill", rings.x, rings.y, rings.width, rings.height)
 
-    -- drawing score
+    --[[ -- drawing score
     love.graphics.setColor(1,1,1)
-    love.graphics.printf(tostring(score), 0, 0, winHeight, "center")
+    love.graphics.printf(tostring(score), 0, 0, winHeight, "center") ]]
+
+    -- just testing:
+    love.graphics.printf('spinRev = ' .. spinRev, 5, 0, winHeight,"center")
+    love.graphics.printf('currentSpeed = ' .. currentSpeed, 5, 20, winHeight,"center")
+
 end
