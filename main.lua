@@ -5,7 +5,7 @@ end
 Object = require 'libraries.classic'
 require 'sonic'
 
-local anim8 = require 'anim8'
+local anim8 = require 'libraries.anim8'
 love.graphics.setDefaultFilter('nearest')
 
 function love.load()
