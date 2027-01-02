@@ -113,7 +113,7 @@ function love.update(dt)
 
         function love.keyreleased(key)
             if key == 'down' then   -- once the 'down' key is released,
-                currentSpeed = 50 + (math.floor(spinRev))   -- sonic will go launching at this speed.
+                currentSpeed = currentSpeed * spinRev   -- sonic will go launching at this speed.
                 sonic.x = sonic.x + currentSpeed
                 spinRev = 0 -- spinRev goes back to being 0 once sonic successfully spindashes
             end
@@ -202,17 +202,6 @@ function love.draw()
 
     elseif isMoving == true and direction == 'left' then
         RunningAnimationH: draw(sonic.spritesheet, sonic.x, sonic.y, nil, 2)
-    end
-
-    -- sonic turns into a ball when he jumps
-    if jumps == true then
-        -- the blue ball
-        love.graphics.setColor(0,0,1)
-        love.graphics.circle("fill", sonic.x+sonic.size, sonic.y+sonic.size, 20)
-
-        -- the white highlight on top of the blue
-        love.graphics.setColor(1,1,1)
-        love.graphics.circle("fill", sonic.x+sonic.size+5, sonic.y+30, 2)
     end
 
     -- drawing rings
